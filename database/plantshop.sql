@@ -144,3 +144,4 @@ INSERT INTO products (category_id,name,description,care_instructions,price,stock
 (10,'Bulbosa Belize','This air plant has long twisted curly leaves grown from a large bulbous base. Its leaves can turn from green to bright red when the Bulbosa is about to bloom beautiful tubular bright purple flowers.','Sumerge 10 minutos cada semana, sécala bien y mantenla con luz brillante.',25.00,35,'/img/product/product_32.png',FALSE);
 
 INSERT INTO newsletter_subscribers (email) VALUES ('demo@plantshop.com');
+ALTER TABLE products ADD CONSTRAINT stock_no_negativo CHECK (stock >= 0);
