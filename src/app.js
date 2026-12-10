@@ -44,7 +44,11 @@ app.use('/cart', require('./routes/cart'));
 app.use('/', require('./routes/orders'));
 app.use('/admin', require('./routes/admin'));
 
-app.use((req, res) => res.status(404).render('error', { title: 'No encontrado', msg: 'Esta página no existe.' }));
+app.use((req, res) => {                             // SC-05: 404 amigable también para peticiones JSON
+  const wantsJson = req.xhr || req.headers.accept?.includes('json') || req.is('json');
+  if (wantsJson) return res.status(404).json({ ok: false, error: 'El recurso solicitado no existe.' });
+  res.status(404).render('error', { title: 'No encontrado', msg: 'Esta página no existe.' });
+});
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);           // SC-05: si ya se envió la respuesta, no intentar enviar otra
   const wantsJson = req.xhr || req.headers.accept?.includes('json') || req.is('json');
