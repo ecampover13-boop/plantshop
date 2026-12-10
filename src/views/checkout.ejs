@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<div class="container section pt-4"><h1 class="mb-4">Finalizar compra</h1><% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+<form method="post" action="/checkout" class="needs-validation row g-4" novalidate><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="col-lg-7"><div class="panel"><h3 class="h5 mb-3">Datos de envío</h3><div class="row g-3">
+<div class="col-12"><label class="form-label">Dirección</label><input class="form-control" name="address" value="<%= u.address||'' %>" required></div>
+<div class="col-md-6"><label class="form-label">Ciudad</label><input class="form-control" name="city" value="<%= u.city||'' %>" required></div>
+<div class="col-md-6"><label class="form-label">Código postal</label><input class="form-control" name="postal_code" value="<%= u.postal_code||'' %>" required></div>
+<div class="col-12"><label class="form-label">Teléfono de contacto</label><input class="form-control" name="phone" value="<%= u.phone||'' %>" pattern="[0-9+\s\-]{7,20}" required></div></div>
+<h3 class="h5 mt-4 mb-3">Método de pago (simulado)</h3>
+<% [['Credit Card','Tarjeta de crédito'],['Transfer','Transferencia'],['Cash','Contra entrega']].forEach((m,i) => { %><div class="form-check"><input class="form-check-input" type="radio" name="payment_method" id="pm<%= i %>" value="<%= m[0] %>" <%= i?'':'checked' %>><label class="form-check-label" for="pm<%= i %>"><%= m[1] %></label></div><% }) %></div></div>
+<div class="col-lg-5"><div class="panel"><h3 class="h5">Tu pedido</h3><% cart.items.forEach(i => { %><div class="d-flex justify-content-between small py-1"><span><%= i.name %> × <%= i.quantity %></span><span><%= money(i.price*i.quantity) %></span></div><% }) %><hr>
+<div class="d-flex justify-content-between"><span>Subtotal</span><span><%= money(cart.subtotal) %></span></div><div class="d-flex justify-content-between"><span>Impuestos</span><span><%= money(cart.tax) %></span></div>
+<div class="d-flex justify-content-between h5 mt-2"><span>Total</span><span><%= money(cart.total) %></span></div><button class="btn-leaf btn w-100 mt-3">Confirmar pedido</button></div></div></form></div>
+<%- include('partials/footer') %>

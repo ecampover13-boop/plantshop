@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Código</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+<% orders.forEach(o => { %><tr><td><%= o.tracking_number %><br><small class="text-muted"><%= new Date(o.created_at).toLocaleDateString('es-EC') %></small></td>
+<td><%= o.customer %><br><small class="text-muted"><%= o.email %> · <%= o.contact_phone %></small></td><td class="small" style="max-width:260px"><%= o.detail %><br><span class="text-muted"><%= o.shipping_address %>, <%= o.shipping_city %></span></td>
+<td><%= money(o.total_amount) %></td><td><span class="status st-<%= o.status %>"><%= statusEs(o.status) %></span></td><td class="text-nowrap">
+<% if (o.status==='Confirmed') { %><form class="d-inline" method="post" action="/admin/orders/<%= o.id %>/shipped"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-primary">Enviado</button></form>
+<form class="d-inline" method="post" action="/admin/orders/<%= o.id %>/cancel" data-confirm="¿Cancelar pedido?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-danger">Cancelar</button></form><% } %>
+<% if (o.status==='Shipped') { %><form class="d-inline" method="post" action="/admin/orders/<%= o.id %>/delivered"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-success">Entregado</button></form><% } %></td></tr><% }) %></tbody></table></div>
+<%- include('partials/pager') %>
+<%- include('partials/foot') %>

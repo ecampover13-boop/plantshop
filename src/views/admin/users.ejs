@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Pedidos</th><th>Registro</th><th></th></tr></thead><tbody>
+<% users.forEach(u => { %><tr><td><%= u.first_name %> <%= u.last_name %></td><td><%= u.email %></td><td><%= u.role==='admin'?'Administrador':'Cliente' %></td><td><%= u.orders %></td><td><%= new Date(u.created_at).toLocaleDateString('es-EC') %></td>
+<form method="post" action="/admin/users/<%= u.id %>/delete" data-confirm="¿Eliminar usuario?"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<td><% if (u.role!=='admin') { %><form method="post" action="/admin/users/<%= u.id %><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm btn-outline-danger">Eliminar</button></form><% } %></td></tr><% }) %></tbody></table></div>
+<%- include('partials/pager') %>
+<%- include('partials/foot') %>

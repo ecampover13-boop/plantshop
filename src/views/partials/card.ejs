@@ -1,0 +1,4 @@
+<div class="p-card"><a class="ph" href="/product/<%= p.id %>"><img loading="lazy" src="<%= p.image_url %>" alt="<%= p.name %>"></a>
+<div class="body"><small class="text-muted"><%= p.category_name || '' %></small><h3><a href="/product/<%= p.id %>"><%= p.name %></a></h3>
+<div class="actions"><span class="price"><%= money(p.price) %></span>
+<% if (p.stock>0) { %><button class="round-btn" data-add="<%= p.id %>" aria-label="Añadir <%= p.name %>"><i class="fa-solid fa-cart-plus"></i></button><% } else { %><span class="tag-out">Agotado</span><% } %></div></div></div>

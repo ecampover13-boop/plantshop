@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<div class="row g-3 mb-4">
+<% [['Ventas totales',money(s.sales),'fa-dollar-sign'],['Pedidos pendientes',s.pending,'fa-clock'],['Productos',s.products,'fa-seedling'],['Clientes',s.users,'fa-users']].forEach(m => { %>
+<div class="col-6 col-xl-3"><div class="metric"><i class="fa-solid <%= m[2] %> text-muted"></i><div><b><%= m[1] %></b></div><small class="text-muted"><%= m[0] %></small></div></div><% }) %></div>
+<div class="panel table-responsive"><h2 class="h5">Pedidos recientes</h2><table class="table align-middle"><thead><tr><th>Código</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>
+<% recent.forEach(o => { %><tr><td><%= o.tracking_number %></td><td><%= o.customer %></td><td><%= money(o.total_amount) %></td><td><span class="status st-<%= o.status %>"><%= statusEs(o.status) %></span></td><td><%= new Date(o.created_at).toLocaleDateString('es-EC') %></td></tr><% }) %>
+<% if (!recent.length) { %><tr><td colspan="5" class="text-muted">Sin pedidos todavía</td></tr><% } %></tbody></table></div>
+<%- include('partials/foot') %>

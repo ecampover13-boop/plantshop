@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<div class="container section pt-4" style="max-width:560px">
+  <h1 class="mb-2">Verificación en dos pasos</h1>
+  <p class="text-muted"><%= enforced ? 'Tu rol exige activar la verificación en dos pasos antes de continuar.' : 'Agrega una capa extra de seguridad a tu cuenta.' %></p>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <div class="panel">
+    <ol class="ps-steps">
+      <li>Instala una aplicación autenticadora (Google Authenticator, Microsoft Authenticator o Authy).</li>
+      <li>Escanea el código QR o ingresa la clave manualmente.</li>
+      <li>Escribe el código de 6 dígitos que muestra la aplicación.</li>
+    </ol>
+    <% if (qr) { %><div class="text-center my-3"><img src="<%= qr %>" alt="Código QR para la aplicación autenticadora" width="200" height="200"></div><% } %>
+    <p class="small text-center mb-3">Clave manual: <code><%= secret %></code></p>
+    <form method="post" action="/mfa/setup" class="needs-validation" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label class="form-label" for="token">Código de 6 dígitos</label>
+      <input id="token" name="token" class="form-control form-control-lg text-center mb-3" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      <button class="btn-leaf btn w-100">Activar y continuar</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

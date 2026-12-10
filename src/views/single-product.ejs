@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="container section pt-4"><nav class="small mb-3"><a href="/category">Tienda</a> / <a href="/category?category=<%= p.category_slug %>"><%= p.category_name %></a> / <%= p.name %></nav>
+<div class="row g-5"><div class="col-md-6"><div class="gallery-main"><img id="main-img" src="<%= p.gallery[0] %>" alt="<%= p.name %>"></div>
+<div class="d-flex gap-2 mt-3"><% p.gallery.forEach((g,i) => { %><img class="thumb <%= i?'':'on' %>" src="<%= g %>" alt="Vista <%= i+1 %>"><% }) %></div></div>
+<div class="col-md-6"><span class="text-muted"><%= p.category_name %></span><h1 class="display"><%= p.name %></h1><div class="h3 price my-3"><%= money(p.price) %></div>
+<p><%= p.description %></p>
+<p><%- p.stock>0 ? `<i class="fa-solid fa-circle-check text-success"></i> ${p.stock} unidades disponibles` : '<i class="fa-solid fa-circle-xmark text-danger"></i> Agotado' %></p>
+<% if (p.care_instructions) { %><div class="care mb-4"><strong><i class="fa-solid fa-droplet me-1"></i>Cuidados</strong><br><%= p.care_instructions %></div><% } %>
+<% if (p.stock>0) { %><div class="d-flex gap-3 align-items-center"><div class="qty"><button type="button" data-d="-1">−</button><input id="qty" type="number" value="1" min="1" max="<%= p.stock %>"><button type="button" data-d="1">+</button></div>
+<button class="btn-leaf btn" data-add="<%= p.id %>" data-single="1"><i class="fa-solid fa-bag-shopping me-2"></i>Añadir al carrito</button></div><% } %></div></div>
+<% if (related.length) { %><h2 class="mt-5 mb-3">También te puede gustar</h2><div class="row g-4"><% related.forEach(r => { %><div class="col-6 col-lg-3"><%- include('partials/card',{p:r}) %></div><% }) %></div><% } %></div>
+<%- include('partials/footer') %>

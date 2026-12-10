@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="container section pt-4" style="max-width:560px"><h1 class="mb-3">Crear cuenta</h1>
+<% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+<form method="post" action="/register" class="panel needs-validation row g-3" novalidate><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<div class="col-md-6"><label class="form-label">Nombre</label><input class="form-control" name="first_name" value="<%= old.first_name||'' %>" required></div>
+<div class="col-md-6"><label class="form-label">Apellido</label><input class="form-control" name="last_name" value="<%= old.last_name||'' %>" required></div>
+<div class="col-12"><label class="form-label">Correo</label><input type="email" class="form-control" name="email" value="<%= old.email||'' %>" required></div>
+<div class="col-12"><label class="form-label">Teléfono (opcional)</label><input class="form-control" name="phone" value="<%= old.phone||'' %>"></div>
+<div class="col-md-6"><label class="form-label">Contraseña</label><input type="password" class="form-control" name="password" minlength="8" required></div>
+<div class="col-md-6"><label class="form-label">Confirmar</label><input type="password" class="form-control" name="confirm" required></div>
+<div class="col-12"><button class="btn-leaf btn w-100">Registrarme</button></div></form></div>
+<%- include('partials/footer') %>

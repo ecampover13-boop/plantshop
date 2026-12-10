@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="container section pt-4"><h1 class="mb-4">Tienda</h1><div class="row g-4">
+<aside class="col-lg-3"><form class="filters" method="get">
+  <h4>Buscar</h4><input class="form-control" name="q" value="<%= f.q %>" placeholder="Nombre o descripción">
+  <h4>Categoría</h4><a class="cat-link <%= !f.category?'on':'' %>" href="/category">Todas</a>
+  <% cats.forEach(c => { %><a class="cat-link <%= f.category===c.slug?'on':'' %>" href="/category?category=<%= c.slug %>"><span><%= c.name %></span><small><%= c.total %></small></a><% }) %>
+  <input type="hidden" name="category" value="<%= f.category %>">
+  <h4>Precio</h4><div id="price-out" class="small text-muted mb-1"></div>
+  <input type="range" id="min" name="min" min="<%= Math.floor(bounds.lo) %>" max="<%= Math.ceil(bounds.hi) %>" value="<%= f.min %>" aria-label="Mínimo">
+  <input type="range" id="max" name="max" min="<%= Math.floor(bounds.lo) %>" max="<%= Math.ceil(bounds.hi) %>" value="<%= f.max %>" aria-label="Máximo">
+  <h4>Ordenar</h4><select class="form-select autosubmit" name="sort">
+    <% [['new','Novedades'],['price_asc','Precio: menor a mayor'],['price_desc','Precio: mayor a menor'],['name','Nombre A–Z']].forEach(o => { %><option value="<%= o[0] %>" <%= f.sort===o[0]?'selected':'' %>><%= o[1] %></option><% }) %></select>
+  <button class="btn-leaf btn w-100 mt-4">Aplicar filtros</button></form></aside>
+<div class="col-lg-9"><p class="text-muted"><%= products.length %> resultados</p>
+<% if (!products.length) { %><div class="panel text-center">No encontramos plantas con esos filtros. <a href="/category">Limpiar</a></div><% } %>
+<div class="row g-4"><% products.forEach(p => { %><div class="col-6 col-xl-4"><%- include('partials/card',{p}) %></div><% }) %></div></div></div></div>
+<%- include('partials/footer') %>

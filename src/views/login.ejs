@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<div class="container section pt-4" style="max-width:440px"><h1 class="mb-3"><%= admin?'Panel de administración':'Ingresar' %></h1>
+<% if (typeof error!=='undefined' && error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+<form method="post" action="<%= admin?'/admin/login':'/login' %>" class="panel needs-validation" novalidate><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<label class="form-label">Correo</label><input type="email" name="email" class="form-control mb-3" value="<%= typeof email!=='undefined' ? email : '' %>" required autocomplete="username">
+<label class="form-label">Contraseña</label><input type="password" name="password" class="form-control mb-3" required autocomplete="current-password">
+<button class="btn-leaf btn w-100">Entrar</button><% if (!admin) { %><p class="small text-center mt-3 mb-0">¿Sin cuenta? <a href="/register">Regístrate</a></p><% } %></form></div>
+<%- include('partials/footer') %>

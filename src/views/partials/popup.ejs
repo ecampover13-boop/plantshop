@@ -1,0 +1,14 @@
+<%# Ventana emergente reutilizable (Bootstrap Modal). Los mensajes del servidor llegan por data-flash. %>
+<% if (typeof flash !== 'undefined' && flash) { %><div id="flash-data" hidden data-flash="<%= JSON.stringify(flash) %>"></div><% } %>
+<div class="modal fade" id="psModal" tabindex="-1" aria-modal="true" role="dialog" aria-labelledby="psTitle">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content ps-modal">
+    <div class="modal-body text-center p-4">
+      <div class="ps-icon" id="psIcon" aria-hidden="true"></div>
+      <h5 class="ps-title" id="psTitle"></h5>
+      <p class="ps-text mb-4" id="psText"></p>
+      <div class="d-flex gap-2 justify-content-center">
+        <button type="button" class="btn btn-ghost" id="psCancel" hidden>Cancelar</button>
+        <button type="button" class="btn btn-leaf" id="psOk">Aceptar</button>
+      </div>
+    </div></div></div>
+</div>

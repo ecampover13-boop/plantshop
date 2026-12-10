@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<div class="container section pt-4"><h1 class="mb-4">Tu carrito</h1>
+<% if (!cart.items.length) { %><div class="panel text-center py-5"><p>Aún no tienes plantas en el carrito.</p><a class="btn-leaf btn" href="/category">Explorar la tienda</a></div>
+<% } else { %><div class="row g-4"><div class="col-lg-8"><div class="panel"><% cart.items.forEach(i => { %>
+<div class="d-flex align-items-center gap-3 py-3 border-bottom" data-line="<%= i.product_id %>"><img class="cart-img" src="<%= i.image_url %>" alt="">
+<div class="flex-grow-1"><a href="/product/<%= i.product_id %>"><strong><%= i.name %></strong></a><div class="small text-muted"><%= money(i.price) %> c/u · stock <%= i.stock %></div></div>
+<div class="qty" data-cart="1"><button data-d="-1">−</button><input type="number" value="<%= i.quantity %>" min="1" max="<%= i.stock %>"><button data-d="1">+</button></div>
+<strong class="line-total" style="width:80px;text-align:right"><%= money(i.price*i.quantity) %></strong><button class="btn btn-sm text-danger" data-remove="<%= i.product_id %>" aria-label="Quitar"><i class="fa-solid fa-trash"></i></button></div><% }) %></div></div>
+<div class="col-lg-4"><div class="panel"><h3 class="h5">Resumen</h3>
+<div class="d-flex justify-content-between"><span>Subtotal</span><span id="c-sub"><%= money(cart.subtotal) %></span></div>
+<div class="d-flex justify-content-between"><span>Impuestos (<%= Math.round(TAX*100) %>%)</span><span id="c-tax"><%= money(cart.tax) %></span></div><hr>
+<div class="d-flex justify-content-between h5"><span>Total</span><span id="c-total"><%= money(cart.total) %></span></div>
+<a href="/checkout" class="btn-leaf btn w-100 mt-3">Continuar al pago</a></div></div></div><% } %></div>
+<%- include('partials/footer') %>

@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<div class="container section pt-4"><h1 class="mb-4">Mis pedidos</h1>
+<% if (!orders.length) { %><div class="panel text-center">Todavía no has hecho pedidos. <a href="/category">Ir a la tienda</a></div><% } else { %>
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Código</th><th>Fecha</th><th>Unidades</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>
+<% orders.forEach(o => { %><tr><td><%= o.tracking_number %></td><td><%= new Date(o.created_at).toLocaleDateString('es-EC') %></td><td><%= o.units %></td><td><%= money(o.total_amount) %></td>
+<td><span class="status st-<%= o.status %>"><%= statusEs(o.status) %></span></td><td><a href="/tracking?code=<%= o.tracking_number %>">Rastrear</a></td></tr><% }) %></tbody></table></div><% } %></div>
+<%- include('partials/footer') %>

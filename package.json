@@ -1,0 +1,24 @@
+{
+  "name": "plantshop",
+  "version": "1.0.1",
+  "description": "E-commerce de plantas con Node.js, Express, EJS y PostgreSQL",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "seed:admin": "node scripts/create-admin.js",
+    "test": "node tests/run_tests.js",
+    "mfa:reset": "node scripts/mfa-reset.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "pg": "^8.12.0",
+    "qrcode": "^1.5.4"
+  }
+}

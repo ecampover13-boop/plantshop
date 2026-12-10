@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<header class="hero"><div class="container py-5"><div class="row align-items-center g-4">
+  <div class="col-lg-6"><h1 class="display">Un rincón verde para cada hogar</h1>
+  <p class="mt-3 mb-4">Begonias, suculentas, helechos y más. Plantas cultivadas con paciencia, con guía de cuidados incluida en cada una.</p>
+  <a href="/category" class="btn btn-light rounded-pill px-4 me-2">Ver la tienda</a><a href="#populares" class="btn btn-outline-light rounded-pill px-4">Más vendidas</a></div>
+  <div class="col-lg-6 text-center"><img src="/img/banner.png" alt="Plantas de interior" class="img-fluid"></div></div></div></header>
+
+<section class="section"><div class="container"><h2 class="section-title">Categorías</h2><p class="text-muted mb-4">Encuentra la planta que se adapta a tu luz y a tu ritmo.</p>
+<div class="row g-3"><% cats.forEach(c => { %><div class="col-6 col-md-4"><a class="cat-card" href="/category?category=<%= c.slug %>"><h3 class="h5"><%= c.name %></h3><small><%= c.total %> plantas</small></a></div><% }) %></div></div></section>
+
+<section class="section pt-0"><div class="container"><h2 class="section-title">Selección del vivero</h2>
+<div class="row g-4 mt-1"><% featured.forEach(p => { %><div class="col-6 col-lg-3"><%- include('partials/card',{p}) %></div><% }) %></div></div></section>
+
+<section class="section pt-0" id="populares"><div class="container"><div class="d-flex justify-content-between align-items-end mb-3"><h2 class="section-title mb-0">Las más queridas</h2>
+<div><button class="btn-ghost btn btn-sm" id="prev"><i class="fa-solid fa-chevron-left"></i></button> <button class="btn-ghost btn btn-sm" id="next"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+<div id="slider" class="d-flex gap-3 pb-2" style="overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
+<% popular.forEach(p => { %><div style="flex:0 0 min(260px,70%);scroll-snap-align:start"><%- include('partials/card',{p}) %></div><% }) %></div></div></section>
+
+<section class="section pt-0"><div class="container"><div class="offer"><div class="row align-items-center g-0">
+  <div class="col-md-6 p-5"><h2 class="display">Ofertas de temporada</h2><p>Arma tu jardín interior: compra 3 plantas de la colección Suculentas y consulta por envío preferente.</p><a class="btn-leaf btn" href="/category?category=suculentas">Ver suculentas</a></div>
+  <div class="col-md-6"><img src="/img/offer_img.png" class="img-fluid" alt="Oferta"></div></div></div></div></section>
+
+<section class="container"><div class="newsletter text-center"><h2 class="display">Cuidados y novedades en tu correo</h2><p>Una carta al mes. Sin ruido.</p>
+<form class="newsletter-form d-flex gap-2 justify-content-center flex-wrap mx-auto" style="max-width:460px"><input type="email" name="email" class="flex-grow-1" placeholder="tu@correo.com" required><button class="btn btn-light rounded-pill px-4">Suscribirme</button></form></div></section>
+<%- include('partials/footer') %>

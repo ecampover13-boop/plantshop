@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/authController');
+r.get('/login', c.loginForm);
+r.post('/login', c.loginLimiter.check, c.login(false));
+r.get('/register', c.registerForm);
+r.post('/register', c.register);
+r.post('/logout', c.logout);
+r.get('/admin/login', c.adminLoginForm);
+r.post('/admin/login', c.loginLimiter.check, c.login(true));
+module.exports = r;

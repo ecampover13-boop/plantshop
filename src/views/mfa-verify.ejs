@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<div class="container section pt-4" style="max-width:440px">
+  <h1 class="mb-2">Verificación en dos pasos</h1>
+  <p class="text-muted">Ingresa el código de tu aplicación autenticadora o un código de respaldo.</p>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <form method="post" action="/mfa/verify" class="panel needs-validation" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="form-label" for="token">Código</label>
+    <input id="token" name="token" class="form-control form-control-lg text-center mb-3" autocomplete="one-time-code" maxlength="12" required>
+    <button class="btn-leaf btn w-100">Verificar</button>
+    <p class="small text-muted text-center mt-3 mb-0">Los códigos de respaldo tienen el formato <code>abcd-1234</code>.</p>
+  </form>
+</div>
+<%- include('partials/footer') %>

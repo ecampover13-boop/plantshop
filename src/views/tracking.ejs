@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<div class="container section pt-4" style="max-width:760px"><h1 class="mb-4">Seguimiento de pedido</h1>
+<form class="d-flex gap-2 mb-4"><input class="form-control" name="code" value="<%= code %>" placeholder="Código (PS-XXXX) o número de pedido"><button class="btn-leaf btn">Buscar</button></form>
+<% if (code && !o) { %><div class="alert alert-warning">No encontramos un pedido tuyo con ese código.</div><% } %>
+<% if (o) { const idx = {Confirmed:0,Shipped:1,Delivered:2}[o.status]; %><div class="panel"><div class="d-flex justify-content-between"><h2 class="h5"><%= o.tracking_number %></h2><span class="status st-<%= o.status %>"><%= statusEs(o.status) %></span></div>
+<% if (o.status==='Cancelled') { %><p class="text-danger">Este pedido fue cancelado.</p><% } else { %><div class="steps">
+<% ['Pendiente','Enviado','Entregado'].forEach((s,i) => { %><div class="s <%= i<=idx?'done':'' %>"><i class="fa-solid <%= ['fa-box','fa-truck','fa-house'][i] %>"></i><%= s %></div><% }) %></div><% } %>
+<% o.items.forEach(i => { %><div class="d-flex justify-content-between py-1 small"><span><%= i.name %> × <%= i.quantity %></span><span><%= money(i.subtotal) %></span></div><% }) %>
+<hr><p class="small text-muted mb-0">Pedido el <%= new Date(o.created_at).toLocaleString('es-EC') %><% if (o.shipped_at) { %> · Enviado el <%= new Date(o.shipped_at).toLocaleDateString('es-EC') %><% } %><% if (o.delivered_at) { %> · Entregado el <%= new Date(o.delivered_at).toLocaleDateString('es-EC') %><% } %></p></div><% } %></div>
+<%- include('partials/footer') %>
