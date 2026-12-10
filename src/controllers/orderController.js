@@ -26,10 +26,12 @@ exports.placeOrder = async (req, res, next) => {
     }
     client = await pool.connect();
     await client.query('BEGIN');
-    // Bloquea las filas de producto para validar stock sin carreras
+    // Bloquea las filas de producto para validar stock sin carreras.
+    // SC-01: se bloquean siempre en el mismo orden (por id) para evitar interbloqueos entre compras simultáneas.
     const items = (await client.query(
       `SELECT ci.product_id, ci.quantity, p.name, p.price, p.stock FROM cart_items ci
-       JOIN products p ON p.id=ci.product_id WHERE ci.user_id=$1 AND p.is_active FOR UPDATE OF p`, [uid])).rows;
+       JOIN products p ON p.id=ci.product_id WHERE ci.user_id=$1 AND p.is_active
+       ORDER BY p.id FOR UPDATE OF p`, [uid])).rows;
     if (!items.length) throw Object.assign(new Error('Tu carrito está vacío'), { user: true });
     for (const i of items) if (i.quantity > i.stock) throw Object.assign(new Error(`Stock insuficiente para "${i.name}" (quedan ${i.stock})`), { user: true });
     const total = calcTotals(items).total;                     // H-08: mismo cálculo que el carrito
@@ -40,7 +42,11 @@ exports.placeOrder = async (req, res, next) => {
       [tracking, uid, total, address.trim(), city.trim(), postal_code.trim(), phone.trim(), payment_method === 'Transfer' ? 'Transfer' : payment_method === 'Cash' ? 'Cash' : 'Credit Card'])).rows[0];
     for (const i of items) {
       await client.query('INSERT INTO order_items (order_id,product_id,quantity,unit_price) VALUES ($1,$2,$3,$4)', [o.id, i.product_id, i.quantity, i.price]);
-      await client.query('UPDATE products SET stock=stock-$1, updated_at=NOW() WHERE id=$2', [i.quantity, i.product_id]);
+      // SC-01: el stock solo se descuenta si la cantidad alcanza; si no, se cancela toda la compra (ROLLBACK).
+      const upd = await client.query(
+        'UPDATE products SET stock=stock-$1, updated_at=NOW() WHERE id=$2 AND stock >= $1',
+        [i.quantity, i.product_id]);
+      if (upd.rowCount === 0) throw Object.assign(new Error(`Stock insuficiente para "${i.name}"`), { user: true });
     }
     await client.query('DELETE FROM cart_items WHERE user_id=$1', [uid]);
     await client.query('COMMIT');
